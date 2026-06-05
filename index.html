@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Keuangan Harian Tesa</title>
+    <style>
+        /* TEMA COKELAT KUNING BUNGA MATAHARI */
+        :root {
+            --cokelat-tua: #5c3d2e;
+            --cokelat-muda: #865439;
+            --kuning-matahari: #ffc93c;
+            --kuning-lembut: #ffebb4;
+            --background: #fffdf6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--cokelat-tua);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(92, 61, 46, 0.15);
+            padding: 25px;
+            border: 3px solid var(--kuning-matahari);
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: var(--cokelat-tua);
+            margin: 5px 0;
+        }
+
+        .sunflower-icon {
+            font-size: 40px;
+            margin: 0;
+        }
+
+        /* Box Saldo Utama */
+        .saldo-box {
+            background: linear-gradient(135deg, var(--kuning-matahari), var(--kuning-lembut));
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 2px solid var(--cokelat-muda);
+        }
+
+        .saldo-box h2 {
+            margin: 0;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cokelat-tua);
+        }
+
+        .saldo-box .total-saldo {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 8px 0;
+            color: var(--cokelat-tua);
+        }
+
+        .btn-ubah-saldo {
+            background-color: var(--cokelat-tua);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            font-size: 11px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Form Input */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--kuning-lembut);
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: var(--cokelat-tua);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--kuning-matahari);
+        }
+
+        .btn-simpan {
+            width: 100%;
+            background-color: var(--cokelat-muda);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-simpan:hover {
+            background-color: var(--cokelat-tua);
+        }
+
+        /* Riwayat Transaksi */
+        .history-section {
+            margin-top: 30px;
+        }
+
+        .history-section h3 {
+            border-bottom: 2px solid var(--kuning-matahari);
+            padding-bottom: 5px;
+            color: var(--cokelat-tua);
+        }
+
+        .transaction-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 230px;
+            overflow-y: auto;
+        }
+
+        .transaction-item {
+            background: #fff;
+            border: 1px solid var(--kuning-lembut);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-left {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-date {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .item-desc {
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .item-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-amount {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-hapus {
+            background: none;
+            border: none;
+            color: #c62828;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-hapus:hover {
+            background-color: #ffebee;
+        }
+
+        .masuk { color: #2e7d32; }
+        .keluar { color: #c62828; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <p class="sunflower-icon">🌻</p>
+            <h1>Catatan Keuangan Harian Tesa</h1>
+        </div>
+
+        <!-- Box Saldo Utama (Judul Sudah Diganti) -->
+        <div class="saldo-box">
+            <h2>Saldo Utama</h2>
+            <div class="total-saldo" id="saldo-utama">Rp 0</div>
+            <button class="btn-ubah-saldo" onclick="ubahSaldoManual()">Atur Saldo Awal</button>
+        </div>
+
+        <!-- Form Input -->
+        <div class="form-group">
+            <label for="tanggal">Hari & Tanggal</label>
+            <input type="date" id="tanggal">
+        </div>
+
+        <div class="form-group">
+            <label for="tipe">Jenis Transaksi</label>
+            <select id="tipe">
+                <option value="keluar">Pengeluaran / Kepake (-)</option>
+                <option value="masuk">Saldo Masuk / Nambah Uang (+)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="jumlah">Jumlah Uang (Rp)</label>
+            <input type="text" id="jumlah" placeholder="Contoh: 10.000" oninput="formatInputRupiah(this)">
+        </div>
+
+        <div class="form-group">
+            <label for="keterangan">Buat Apa / Keterangan</label>
+            <input type="text" id="keterangan" placeholder="Contoh: Beli seblak, Jajan boba">
+        </div>
+
+        <button class="btn-simpan" onclick="tambahTransaksi()">Simpan Catatan</button>
+
+        <!-- Riwayat Keuangan -->
+        <div class="history-section">
+            <h3>Riwayat Pengeluaran & Pemasukan</h3>
+            <ul class="transaction-list" id="daftar-transaksi">
+                <!-- Data muncul disini -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let saldoUtama = parseInt(localStorage.getItem('saldo_tesa')) || 0;
+        let dataKeuangan = JSON.parse(localStorage.getItem('keuangan_tesa')) || [];
+
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function formatRupiah(angka) {
+            return 'Rp ' + parseInt(angka).toLocaleString('id-ID');
+        }
+
+        function formatInputRupiah(input) {
+            let value = input.value.replace(/[^0-9]/g, '');
+            if (value) {
+                input.value = parseInt(value).toLocaleString('id-ID');
+            } else {
+                input.value = '';
+            }
+        }
+
+        function perbaruiTampilan() {
+            document.getElementById('saldo-utama').innerText = formatRupiah(saldoUtama);
+
+            const daftarTransaksiUI = document.getElementById('daftar-transaksi');
+            daftarTransaksiUI.innerHTML = '';
+
+            // Menampilkan data dengan tombol hapus (menggunakan index asli agar tidak salah hapus)
+            for (let i = dataKeuangan.length - 1; i >= 0; i--) {
+                const item = dataKeuangan[i];
+                const li = document.createElement('li');
+                li.className = 'transaction-item';
+                
+                const tanda = item.tipe === 'masuk' ? '+' : '-';
+                const kelasWarna = item.tipe === 'masuk' ? 'masuk' : 'keluar';
+
+                const opsiTanggal = { weekday: 'long', day: 'numeric', month: 'short' };
+                const tglFormat = new Date(item.tanggal).toLocaleDateString('id-ID', opsiTanggal);
+
+                li.innerHTML = `
+                    <div class="item-left">
+                        <span class="item-date">${tglFormat}</span>
+                        <span class="item-desc">${item.keterangan}</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-amount ${kelasWarna}">${tanda} ${formatRupiah(item.jumlah)}</span>
+                        <button class="btn-hapus" onclick="hapusTransaksi(${i})" title="Hapus Catatan">🗑️</button>
+                    </div>
+                `;
+                daftarTransaksiUI.appendChild(li);
+            }
+        }
+
+        function ubahSaldoManual() {
+            let infoSaldo = prompt("Masukkan total Saldo Kamu saat ini (Ketik angka saja):", saldoUtama);
+            if (infoSaldo !== null) {
+                let saldoBersih = infoSaldo.replace(/[^0-9]/g, '');
+                if (saldoBersih === "") saldoBersih = 0;
+                
+                saldoUtama = parseInt(saldoBersih);
+                localStorage.setItem('saldo_tesa', saldoUtama);
+                perbaruiTampilan();
+            }
+        }
+
+        function tambahTransaksi() {
+            const tanggal = document.getElementById('tanggal').value;
+            const tipe = document.getElementById('tipe').value;
+            const jumlahRaw = document.getElementById('jumlah').value;
+            const keterangan = document.getElementById('keterangan').value;
+
+            const jumlah = parseInt(jumlahRaw.replace(/\./g, ''));
+
+            if (!tanggal || !jumlah || !keterangan) {
+                alert('Tesa, isi semua datanya dulu ya! 🌻');
+                return;
+            }
+
+            if (tipe === 'keluar') {
+                saldoUtama -= jumlah;
+            } else {
+                saldoUtama += jumlah;
+            }
+
+            const transaksiBaru = { tanggal, tipe, jumlah, keterangan };
+            dataKeuangan.push(transaksiBaru);
+            
+            localStorage.setItem('saldo_tesa', saldoUtama);
+            localStorage.setItem('keuangan_tesa', JSON.stringify(dataKeuangan));
+
+            document.getElementById('jumlah').value = '';
+            document.getElementById('keterangan').value = '';
+
+            perbaruiTampilan();
+        }
+
+        // FUNGSI BARU: Untuk menghapus riwayat pilihan dan memulihkan saldo otomatis
+        function hapusTransaksi(index) {
+            if (confirm("Tesa, yakin mau menghapus catatan yang ini?")) {
+                const itemDihapus = dataKeuangan[index];
+
+                // Kembalikan efek saldo sebelum catatan ini dihapus
+                if (itemDihapus.tipe === 'keluar') {
+                    saldoUtama += itemDihapus.jumlah; // Kalau pengeluaran dihapus, saldo kembali bertambah
+                } else {
+                    saldoUtama -= itemDihapus.jumlah; // Kalau pemasukan dihapus, saldo berkurang lagi
+                }
+
+                // Hapus dari data
+                dataKeuangan.splice(index, 1);
+
+                // Simpan perubahan ke memori
+                localStorage.setItem('saldo_tesa', saldoUtama);
+                localStorage.setItem('keuangan_tesa', JSON.stringify(dataKeuangan));
+
+                // Segarkan layar
+                perbaruiTampilan();
+            }
+        }
+
+        perbaruiTampilan();
+    </script>
+</body>
+</html>
